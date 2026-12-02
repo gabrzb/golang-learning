@@ -1,19 +1,83 @@
 # 10 Interfaces
 
+An interface describes behavior: a list of methods. Any type that has those methods satisfies the interface, without declaring it. This one rule shapes how Go programs are built.
+
+## Implicit satisfaction
+
+```go
+type Shape interface {
+	Area() float64
+	Perimeter() float64
+}
+```
+
+`Rect` and `Circle` in `main.go` each have `Area` and `Perimeter` methods. Neither mentions `Shape`, yet both are shapes, and a function can accept either one:
+
+```go
+func TotalArea(shapes []Shape) float64 {
+	total := 0.0
+	for _, s := range shapes {
+		total += s.Area()
+	}
+	return total
+}
+```
+
+Because satisfaction is implicit, you can define an interface after the types exist, even for types in packages you do not own. The usual Go style is for the code that uses an interface to define it, with only the methods it needs.
+
+Small interfaces are the norm. `io.Reader` has a single method, `Read`, and files, network connections, HTTP bodies and strings all satisfy it. Lesson 21 builds on that.
+
+`fmt.Stringer` is another one-method interface. `Circle` has a `String()` method, so `fmt.Println` uses it when printing a circle.
+
+## Checking at compile time
+
+Since nothing declares "Rect implements Shape", a typo in a method name would go unnoticed until you used `Rect` as a `Shape`. This line in `main.go` forces the check at compile time:
+
+```go
+var _ Shape = Rect{}
+```
+
+## Getting the concrete type back
+
+An interface value holds a concrete value inside. A type assertion pulls it out:
+
+```go
+var s Shape = Circle{R: 2}
+c, ok := s.(Circle)
+```
+
+If `s` does not hold a `Circle`, `ok` is false. Without the `ok`, a wrong guess panics.
+
+When there are several possible types, a type switch reads better:
+
+```go
+switch x := v.(type) {
+case int:
+	fmt.Println("int, doubled:", x*2)
+case string:
+	fmt.Println("string of length", len(x))
+case Shape:
+	fmt.Println("a shape with area", x.Area())
+}
+```
+
+Inside each case, `x` has that case's type.
+
+## any
+
+`any` is an alias for `interface{}`, the interface with no methods. Every type satisfies it, so it can hold anything. It is useful at the edges, for example when decoding JSON of unknown shape (lesson 22). Inside your own code, prefer a real interface or generics (lesson 13), because `any` throws away the type information the compiler could check for you.
+
+## Run it
+
 ```sh
 go run ./10-interfaces
 go test ./10-interfaces
 ```
 
-- An interface is a set of methods. A type satisfies it by having those methods, with no declaration.
-- Accept interfaces, return concrete types. Keep interfaces small: `io.Reader` has one method.
-- `v, ok := x.(T)` asserts the concrete type. Without `ok` a wrong guess panics.
-- `switch x := v.(type)` branches on the concrete type.
-- `any` is an alias for `interface{}` and holds any value.
-- `var _ Shape = Rect{}` makes the compiler check that `Rect` satisfies `Shape`.
+Add a `Triangle` type with both methods and put it in the `shapes` slice. `TotalArea` handles it without any change.
 
-## Links
+## Further reading
 
 - [A Tour of Go: Interfaces](https://go.dev/tour/methods/9)
-- [Go by Example: Interfaces](https://gobyexample.com/interfaces)
 - [Effective Go: Interfaces](https://go.dev/doc/effective_go#interfaces)
+- [Go by Example: Interfaces](https://gobyexample.com/interfaces)
