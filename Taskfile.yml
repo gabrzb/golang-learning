@@ -6,14 +6,49 @@ tasks:
     cmds:
       - go run ./{{.CLI_ARGS}}
 
+  fmt:
+    desc: Format every Go file
+    cmds:
+      - go fmt ./...
+
+  fmt:check:
+    desc: Fail if any Go file needs gofmt
+    cmds:
+      - |
+        files=$(gofmt -l .)
+        if [ -n "$files" ]; then
+          echo "These files need gofmt:"
+          echo "$files"
+          exit 1
+        fi
+
+  vet:
+    desc: Report suspicious code
+    cmds:
+      - go vet ./...
+
   test:
     desc: Run every test
     cmds:
       - go test ./...
 
-  check:
-    desc: Format, vet and test
+  test:race:
+    desc: Run every test with the race detector (needs cgo and a C compiler)
+    env:
+      CGO_ENABLED: '1'
     cmds:
-      - go fmt ./...
-      - go vet ./...
-      - go test ./...
+      - go test -race ./...
+
+  check:
+    desc: Format, vet and test before you commit
+    cmds:
+      - task: fmt
+      - task: vet
+      - task: test
+
+  ci:
+    desc: What CI runs. Changes nothing, fails on any problem.
+    cmds:
+      - task: fmt:check
+      - task: vet
+      - task: test:race
