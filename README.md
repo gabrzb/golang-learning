@@ -17,8 +17,11 @@ With [Task](https://taskfile.dev):
 ```sh
 task run -- 01-hello-world
 task test
-task check                   # fmt + vet + test
+task check                   # fmt + vet + test, before you commit
+task ci                      # what CI runs: gofmt check, vet, tests with -race
 ```
+
+`task --list` shows every task. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) installs Go and Task, then runs `task ci` on each push to `main` and each pull request. To change what CI checks, edit the `ci` task in `Taskfile.yml`. The `-race` flag needs a C compiler, so on Windows `task ci` may fail locally while it passes in CI.
 
 ## Lessons
 
