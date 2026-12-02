@@ -47,6 +47,7 @@ task check                   # fmt + vet + test
 | 21 | [io-files](21-io-files) | `io.Reader`, `bufio`, files |
 | 22 | [json](22-json) | marshal, unmarshal, struct tags, streaming |
 | 23 | [http-server](23-http-server) | `ServeMux` routing, handlers, middleware |
+| 24 | [http-client](24-http-client) | requests, timeouts, decoding responses |
 
 ## More
 
