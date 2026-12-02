@@ -52,6 +52,7 @@ task ci                      # what CI runs: gofmt check, vet, tests with -race
 | 23 | [http-server](23-http-server) | `ServeMux` routing, handlers, middleware |
 | 24 | [http-client](24-http-client) | requests, timeouts, decoding responses |
 | 25 | [iterators](25-iterators) | `iter.Seq`, range over functions, `yield` |
+| 26 | [concurrency-patterns](26-concurrency-patterns) | worker pool, fan-in, semaphore, `errgroup` |
 
 ## More
 

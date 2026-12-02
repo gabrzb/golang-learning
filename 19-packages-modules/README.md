@@ -59,7 +59,7 @@ go mod tidy                            # add what is missing, remove what is unu
 go list -m all                         # list every module in the build
 ```
 
-This repository has no dependencies, so it has no `go.sum`.
+This repository has one dependency, `golang.org/x/sync`, added in lesson 26. Open `go.mod` and `go.sum` to see how Go records it.
 
 ## Run it
 
