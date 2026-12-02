@@ -40,6 +40,7 @@ task check                   # fmt + vet + test
 | 14 | [goroutines](14-goroutines) | `go`, `sync.WaitGroup` |
 | 15 | [channels](15-channels) | buffered, unbuffered, close, pipelines |
 | 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
+| 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
 
 ## More
 
