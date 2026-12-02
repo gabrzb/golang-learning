@@ -28,6 +28,15 @@ func (c Circle) String() string { return fmt.Sprintf("Circle(r=%.1f)", c.R) }
 // The compiler checks this line. It fails to build if Rect stops satisfying Shape.
 var _ Shape = Rect{}
 
+// Square has pointer receivers. The methods belong to *Square, so only a
+// *Square satisfies Shape. A plain Square value does not.
+type Square struct{ Side float64 }
+
+func (s *Square) Area() float64      { return s.Side * s.Side }
+func (s *Square) Perimeter() float64 { return 4 * s.Side }
+
+var _ Shape = (*Square)(nil)
+
 func TotalArea(shapes []Shape) float64 {
 	total := 0.0
 	for _, s := range shapes {
@@ -37,7 +46,8 @@ func TotalArea(shapes []Shape) float64 {
 }
 
 func main() {
-	shapes := []Shape{Rect{W: 2, H: 3}, Circle{R: 1}}
+	// Square{Side: 2} in this list would not compile: "Square does not implement Shape".
+	shapes := []Shape{Rect{W: 2, H: 3}, Circle{R: 1}, &Square{Side: 2}}
 	for _, s := range shapes {
 		fmt.Printf("%v area=%.2f perimeter=%.2f\n", s, s.Area(), s.Perimeter())
 	}

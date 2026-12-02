@@ -37,6 +37,26 @@ Since nothing declares "Rect implements Shape", a typo in a method name would go
 var _ Shape = Rect{}
 ```
 
+## Pointer receivers and method sets
+
+The pieces of lessons 08 and 10 combine in a way that trips up nearly everyone once. `Square` in `main.go` declares its methods with pointer receivers:
+
+```go
+func (s *Square) Area() float64 { return s.Side * s.Side }
+```
+
+The set of methods a type has is called its method set. Methods with a `*Square` receiver belong to the method set of `*Square`, not of `Square`. So a `*Square` satisfies `Shape`, and a `Square` value does not:
+
+```go
+var a Shape = &Square{Side: 2} // works
+var b Shape = Square{Side: 2}  // compile error: Square does not implement Shape
+                               // (method Area has pointer receiver)
+```
+
+Calling `sq.Area()` on a `Square` variable works, because Go takes the address for you (lesson 08). Storing it in an interface is different: the interface keeps a copy, and changing a copy through a pointer method would surprise you, so Go refuses.
+
+When you see that error, store a pointer in the interface (`&Square{...}`), or switch the methods to value receivers if they never modify the value. Methods with value receivers belong to both `T` and `*T`, which is why `Rect` works either way.
+
 ## Getting the concrete type back
 
 An interface value holds a concrete value inside. A type assertion pulls it out:
@@ -75,6 +95,8 @@ go test ./10-interfaces
 ```
 
 Add a `Triangle` type with both methods and put it in the `shapes` slice. `TotalArea` handles it without any change.
+
+Then change `&Square{Side: 2}` in `shapes` to `Square{Side: 2}` and read the compiler error.
 
 ## Further reading
 

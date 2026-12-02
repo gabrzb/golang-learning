@@ -14,6 +14,7 @@ func TestTotalArea(t *testing.T) {
 		{"empty", nil, 0},
 		{"one rect", []Shape{Rect{W: 2, H: 3}}, 6},
 		{"rect and circle", []Shape{Rect{W: 1, H: 1}, Circle{R: 1}}, 1 + math.Pi},
+		{"pointer to square", []Shape{&Square{Side: 3}}, 9},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
