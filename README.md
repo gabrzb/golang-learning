@@ -54,6 +54,7 @@ task ci                      # what CI runs: gofmt check, vet, tests with -race
 | 25 | [iterators](25-iterators) | `iter.Seq`, range over functions, `yield` |
 | 26 | [concurrency-patterns](26-concurrency-patterns) | worker pool, fan-in, semaphore, `errgroup` |
 | 27 | [logging-slog](27-logging-slog) | structured logs, levels, handlers |
+| 28 | [time](28-time) | durations, layouts, time zones |
 
 ## More
 
