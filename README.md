@@ -24,6 +24,7 @@ task check                   # fmt + vet + test
 
 | #  | Lesson | Topics |
 |----|--------|--------|
+| 01 | [hello-world](01-hello-world) | `package main`, `fmt` |
 
 ## More
 
