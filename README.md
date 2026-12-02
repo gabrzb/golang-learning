@@ -34,6 +34,7 @@ task check                   # fmt + vet + test
 | 08 | [methods](08-methods) | value and pointer receivers |
 | 09 | [pointers](09-pointers) | `&`, `*`, `new`, nil |
 | 10 | [interfaces](10-interfaces) | implicit interfaces, type assertions, type switches |
+| 11 | [errors](11-errors) | wrapping, `errors.Is`, `errors.As`, custom errors |
 
 ## More
 
