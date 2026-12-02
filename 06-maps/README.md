@@ -62,7 +62,7 @@ go run ./06-maps
 go test ./06-maps
 ```
 
-Run the program a few times and watch the order of a plain `range` over `ages` change, if you add one.
+Add a plain `for name, age := range ages` loop to `main.go` and run it a few times. The order changes between runs.
 
 ## Further reading
 
