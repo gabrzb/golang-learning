@@ -76,6 +76,31 @@ The rule of thumb: `errors.Is` compares against a value, `errors.As` looks for a
 
 `errors.Join` combines several errors into one, for example when you validate a form and want to report every problem at once. `Is` and `As` check each joined error.
 
+## The typed nil trap
+
+An interface value has two parts: a type and a value. It equals `nil` only when both parts are empty. Look at `checkAgeBuggy` in `main.go`:
+
+```go
+func checkAgeBuggy(age int) error {
+	var ve *ValidationError // nil pointer
+	if age < 0 {
+		ve = &ValidationError{...}
+	}
+	return ve
+}
+```
+
+For a valid age, `ve` is a nil pointer. Returning it as an `error` builds an interface whose type part is `*ValidationError` and whose value part is nil. That interface is not nil, so `checkAgeBuggy(30) != nil` is true, and the caller reports a failure that never happened.
+
+```
+error returned by checkAge(30)       error returned by checkAgeBuggy(30)
+┌──────────┬──────────┐              ┌───────────────────┬──────────┐
+│ type: -  │ value: - │  == nil      │ *ValidationError  │ value: - │  != nil
+└──────────┴──────────┘              └───────────────────┴──────────┘
+```
+
+The fix: when there is no error, write `return nil`. Do not return a variable of a concrete error type, and declare error results as `error`, not `*MyError`. `checkAge` follows that rule.
+
 ## Habits worth building
 
 Handle each error once: either log it or return it, not both, or the same failure shows up several times in your logs. Write messages in lowercase without trailing punctuation, since they get joined into longer messages. Reserve `panic` for bugs; lesson 12 explains why.

@@ -21,6 +21,24 @@ func (e *ValidationError) Error() string {
 
 var users = map[int]string{1: "ana", 2: "bia"}
 
+// checkAgeBuggy has the typed nil bug. ve is a nil *ValidationError, and
+// returning it as an error builds an interface value that is not nil.
+func checkAgeBuggy(age int) error {
+	var ve *ValidationError
+	if age < 0 {
+		ve = &ValidationError{Field: "age", Value: strconv.Itoa(age)}
+	}
+	return ve
+}
+
+// checkAge returns a literal nil on success, which gives a nil error.
+func checkAge(age int) error {
+	if age < 0 {
+		return &ValidationError{Field: "age", Value: strconv.Itoa(age)}
+	}
+	return nil
+}
+
 func findUser(rawID string) (string, error) {
 	id, err := strconv.Atoi(rawID)
 	if err != nil {
@@ -56,6 +74,10 @@ func main() {
 	}
 
 	// errors.Join combines several errors into one. Is and As check each of them.
+	// A valid age must give a nil error. The buggy version says otherwise.
+	fmt.Println("checkAge(30) == nil:", checkAge(30) == nil)           // true
+	fmt.Println("checkAgeBuggy(30) == nil:", checkAgeBuggy(30) == nil) // false
+
 	err := errors.Join(ErrNotFound, &ValidationError{Field: "email", Value: ""})
 	fmt.Println("joined:", err)
 	fmt.Println("joined contains ErrNotFound:", errors.Is(err, ErrNotFound))

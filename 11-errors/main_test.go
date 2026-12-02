@@ -31,3 +31,25 @@ func TestFindUserInvalidID(t *testing.T) {
 		t.Errorf("Field = %q; want id", ve.Field)
 	}
 }
+
+func TestCheckAge(t *testing.T) {
+	if err := checkAge(30); err != nil {
+		t.Errorf("checkAge(30) = %v; want nil", err)
+	}
+	if err := checkAge(-1); err == nil {
+		t.Error("checkAge(-1) returned nil")
+	}
+}
+
+// This test documents the bug instead of hiding it: the error is not nil
+// even though the pointer inside it is.
+func TestCheckAgeBuggyReturnsNonNilError(t *testing.T) {
+	err := checkAgeBuggy(30)
+	if err == nil {
+		t.Fatal("expected the typed nil bug: err should not be nil")
+	}
+	var ve *ValidationError
+	if !errors.As(err, &ve) || ve != nil {
+		t.Errorf("want a nil *ValidationError inside the error, got %#v", err)
+	}
+}
