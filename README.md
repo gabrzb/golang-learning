@@ -43,6 +43,7 @@ task check                   # fmt + vet + test
 | 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
 | 18 | [context](18-context) | cancellation, timeouts, values |
 | 19 | [packages-modules](19-packages-modules) | exported names, `internal`, `go.mod` |
+| 20 | [testing](20-testing) | table-driven tests, benchmarks, examples, fuzzing |
 
 ## More
 
