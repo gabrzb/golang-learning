@@ -26,6 +26,7 @@ task check                   # fmt + vet + test
 |----|--------|--------|
 | 01 | [hello-world](01-hello-world) | `package main`, `fmt` |
 | 02 | [variables-types](02-variables-types) | `var`, `:=`, zero values, constants, `iota`, strings and runes |
+| 03 | [control-flow](03-control-flow) | `if`, `switch`, `for`, labels |
 
 ## More
 
