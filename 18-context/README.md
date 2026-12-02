@@ -68,7 +68,7 @@ go run ./18-context
 go test ./18-context
 ```
 
-Change the timeout in `main` to 300 milliseconds and the slow operation finishes.
+Change the timeout in `main` to 300 milliseconds. The slow operation now finishes in time and the "gave up" line disappears.
 
 ## Further reading
 
