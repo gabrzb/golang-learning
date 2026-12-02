@@ -37,6 +37,7 @@ task check                   # fmt + vet + test
 | 11 | [errors](11-errors) | wrapping, `errors.Is`, `errors.As`, custom errors |
 | 12 | [defer-panic-recover](12-defer-panic-recover) | `defer`, `panic`, `recover` |
 | 13 | [generics](13-generics) | type parameters, constraints, generic types |
+| 14 | [goroutines](14-goroutines) | `go`, `sync.WaitGroup` |
 
 ## More
 
