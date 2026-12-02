@@ -33,6 +33,7 @@ task check                   # fmt + vet + test
 | 07 | [structs](07-structs) | struct types, embedding, anonymous structs |
 | 08 | [methods](08-methods) | value and pointer receivers |
 | 09 | [pointers](09-pointers) | `&`, `*`, `new`, nil |
+| 10 | [interfaces](10-interfaces) | implicit interfaces, type assertions, type switches |
 
 ## More
 
