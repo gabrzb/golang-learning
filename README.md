@@ -31,6 +31,7 @@ task check                   # fmt + vet + test
 | 05 | [arrays-slices](05-arrays-slices) | arrays, slices, `append`, `copy`, `slices` package |
 | 06 | [maps](06-maps) | create, lookup, delete, iteration order |
 | 07 | [structs](07-structs) | struct types, embedding, anonymous structs |
+| 08 | [methods](08-methods) | value and pointer receivers |
 
 ## More
 
