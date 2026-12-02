@@ -1,0 +1,32 @@
+# golang-learning
+
+Short Go lessons, one concept per folder. Each folder has a `main.go` you read top to bottom and run, a `README.md` with a summary and links, and tests where they teach something.
+
+## How to run
+
+You need the Go version listed in `go.mod`.
+
+```sh
+go run ./01-hello-world      # run one lesson
+go test ./...                # run every test
+go test -v ./20-testing      # run one lesson's tests
+```
+
+With [Task](https://taskfile.dev):
+
+```sh
+task run -- 01-hello-world
+task test
+task check                   # fmt + vet + test
+```
+
+## Lessons
+
+| #  | Lesson | Topics |
+|----|--------|--------|
+
+## More
+
+- [A Tour of Go](https://go.dev/tour)
+- [Go by Example](https://gobyexample.com)
+- [Effective Go](https://go.dev/doc/effective_go)
