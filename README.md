@@ -32,6 +32,7 @@ task check                   # fmt + vet + test
 | 06 | [maps](06-maps) | create, lookup, delete, iteration order |
 | 07 | [structs](07-structs) | struct types, embedding, anonymous structs |
 | 08 | [methods](08-methods) | value and pointer receivers |
+| 09 | [pointers](09-pointers) | `&`, `*`, `new`, nil |
 
 ## More
 
