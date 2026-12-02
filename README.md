@@ -39,6 +39,7 @@ task check                   # fmt + vet + test
 | 13 | [generics](13-generics) | type parameters, constraints, generic types |
 | 14 | [goroutines](14-goroutines) | `go`, `sync.WaitGroup` |
 | 15 | [channels](15-channels) | buffered, unbuffered, close, pipelines |
+| 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
 
 ## More
 
