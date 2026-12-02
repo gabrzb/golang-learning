@@ -42,6 +42,7 @@ task check                   # fmt + vet + test
 | 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
 | 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
 | 18 | [context](18-context) | cancellation, timeouts, values |
+| 19 | [packages-modules](19-packages-modules) | exported names, `internal`, `go.mod` |
 
 ## More
 
