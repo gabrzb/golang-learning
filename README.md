@@ -41,6 +41,7 @@ task check                   # fmt + vet + test
 | 15 | [channels](15-channels) | buffered, unbuffered, close, pipelines |
 | 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
 | 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
+| 18 | [context](18-context) | cancellation, timeouts, values |
 
 ## More
 
