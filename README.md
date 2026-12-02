@@ -29,6 +29,7 @@ task check                   # fmt + vet + test
 | 03 | [control-flow](03-control-flow) | `if`, `switch`, `for`, labels |
 | 04 | [functions](04-functions) | multiple returns, variadic, function values, closures |
 | 05 | [arrays-slices](05-arrays-slices) | arrays, slices, `append`, `copy`, `slices` package |
+| 06 | [maps](06-maps) | create, lookup, delete, iteration order |
 
 ## More
 
