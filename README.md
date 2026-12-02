@@ -36,6 +36,7 @@ task check                   # fmt + vet + test
 | 10 | [interfaces](10-interfaces) | implicit interfaces, type assertions, type switches |
 | 11 | [errors](11-errors) | wrapping, `errors.Is`, `errors.As`, custom errors |
 | 12 | [defer-panic-recover](12-defer-panic-recover) | `defer`, `panic`, `recover` |
+| 13 | [generics](13-generics) | type parameters, constraints, generic types |
 
 ## More
 
