@@ -2,6 +2,20 @@
 
 Short Go lessons, one concept per folder. Each folder has a `README.md` that explains the concept, a `main.go` you read next to it and run, and tests where they teach something.
 
+## Contents
+
+- [About Go](#about-go)
+- [How to run](#how-to-run)
+- [Lessons](#lessons)
+  - [Language basics](#language-basics) (01 to 09)
+  - [Types and errors](#types-and-errors) (10 to 13)
+  - [Concurrency](#concurrency) (14 to 18)
+  - [Packages and testing](#packages-and-testing) (19 and 20)
+  - [Standard library](#standard-library) (21 to 24)
+  - [Beyond the basics](#beyond-the-basics) (25 to 28)
+- [More](#more)
+- [License](#license)
+
 ## About Go
 
 Robert Griesemer, Rob Pike and Ken Thompson started Go at Google in 2007. They wanted a language for large codebases and large teams: fast to compile, easy to read, and built for machines with many cores. Google released it as open source in 2009, and Go 1.0 came out in 2012.
@@ -41,6 +55,8 @@ task ci                      # what CI runs: gofmt check, vet, tests with -race
 
 ## Lessons
 
+### Language basics
+
 | #  | Lesson | Topics |
 |----|--------|--------|
 | 01 | [hello-world](01-hello-world) | `package main`, `fmt` |
@@ -52,21 +68,46 @@ task ci                      # what CI runs: gofmt check, vet, tests with -race
 | 07 | [structs](07-structs) | struct types, embedding, anonymous structs |
 | 08 | [methods](08-methods) | value and pointer receivers |
 | 09 | [pointers](09-pointers) | `&`, `*`, `new`, nil |
+
+### Types and errors
+
+| #  | Lesson | Topics |
+|----|--------|--------|
 | 10 | [interfaces](10-interfaces) | implicit interfaces, type assertions, type switches |
 | 11 | [errors](11-errors) | wrapping, `errors.Is`, `errors.As`, custom errors |
 | 12 | [defer-panic-recover](12-defer-panic-recover) | `defer`, `panic`, `recover` |
 | 13 | [generics](13-generics) | type parameters, constraints, generic types |
+
+### Concurrency
+
+| #  | Lesson | Topics |
+|----|--------|--------|
 | 14 | [goroutines](14-goroutines) | `go`, `sync.WaitGroup` |
 | 15 | [channels](15-channels) | buffered, unbuffered, close, pipelines |
 | 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
 | 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
 | 18 | [context](18-context) | cancellation, timeouts, values |
+
+### Packages and testing
+
+| #  | Lesson | Topics |
+|----|--------|--------|
 | 19 | [packages-modules](19-packages-modules) | exported names, `internal`, `go.mod` |
 | 20 | [testing](20-testing) | table-driven tests, benchmarks, examples, fuzzing |
+
+### Standard library
+
+| #  | Lesson | Topics |
+|----|--------|--------|
 | 21 | [io-files](21-io-files) | `io.Reader`, `bufio`, files |
 | 22 | [json](22-json) | marshal, unmarshal, struct tags, streaming |
 | 23 | [http-server](23-http-server) | `ServeMux` routing, handlers, middleware |
 | 24 | [http-client](24-http-client) | requests, timeouts, decoding responses |
+
+### Beyond the basics
+
+| #  | Lesson | Topics |
+|----|--------|--------|
 | 25 | [iterators](25-iterators) | `iter.Seq`, range over functions, `yield` |
 | 26 | [concurrency-patterns](26-concurrency-patterns) | worker pool, fan-in, semaphore, `errgroup` |
 | 27 | [logging-slog](27-logging-slog) | structured logs, levels, handlers |
