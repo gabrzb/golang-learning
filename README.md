@@ -77,3 +77,7 @@ task ci                      # what CI runs: gofmt check, vet, tests with -race
 - [A Tour of Go](https://go.dev/tour)
 - [Go by Example](https://gobyexample.com)
 - [Effective Go](https://go.dev/doc/effective_go)
+
+## License
+
+[MIT](LICENSE)
