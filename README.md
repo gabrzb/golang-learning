@@ -1,6 +1,22 @@
 # golang-learning
 
-Short Go lessons, one concept per folder. Each folder has a `main.go` you read top to bottom and run, a `README.md` with a summary and links, and tests where they teach something.
+Short Go lessons, one concept per folder. Each folder has a `README.md` that explains the concept, a `main.go` you read next to it and run, and tests where they teach something.
+
+## About Go
+
+Robert Griesemer, Rob Pike and Ken Thompson started Go at Google in 2007. They wanted a language for large codebases and large teams: fast to compile, easy to read, and built for machines with many cores. Google released it as open source in 2009, and Go 1.0 came out in 2012.
+
+A few choices define the language:
+
+- **Small on purpose.** The spec has 25 keywords. There are no classes, no inheritance and no exceptions; you get structs, interfaces and errors as values. You can learn the whole language in a few weeks and read anyone's code afterwards.
+- **Compiled and statically typed.** `go build` produces a single binary with no runtime to install. Compilation takes seconds, even for big projects. A garbage collector manages memory.
+- **Concurrency in the language.** Goroutines and channels (lessons 14 to 18) make concurrent code look like ordinary code.
+- **Tools included.** `go fmt` settles code style, `go test` runs tests and benchmarks, `go vet` finds bugs, and `go mod` manages dependencies. Every Go project uses the same ones.
+- **Stable.** The Go 1 compatibility promise means code written for Go 1.0 still compiles today.
+
+You find Go in cloud infrastructure (Docker, Kubernetes and Terraform are written in it), in web services and APIs, and in command-line tools.
+
+Read the lessons in order. Each one builds on the ones before it, and the READMEs point back when they do.
 
 ## How to run
 
