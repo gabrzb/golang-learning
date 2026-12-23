@@ -1,18 +1,14 @@
-# golang-learning
+# Learning Go
 
-Short Go lessons, one concept per folder. Each folder has a `README.md` that explains the concept, a `main.go` you read next to it and run, and tests where they teach something.
+A path of 14 stages and 4 projects for people who already program in another language. [Learning Rust](https://github.com/gabrzb/rust-learning) follows the same method, with the same projects.
 
 ## Contents
 
 - [About Go](#about-go)
+- [How to study](#how-to-study)
 - [How to run](#how-to-run)
-- [Lessons](#lessons)
-  - [Language basics](#language-basics) (01 to 09)
-  - [Types and errors](#types-and-errors) (10 to 13)
-  - [Concurrency](#concurrency) (14 to 18)
-  - [Packages and testing](#packages-and-testing) (19 and 20)
-  - [Standard library](#standard-library) (21 to 24)
-  - [Beyond the basics](#beyond-the-basics) (25 to 28)
+- [Folders](#folders)
+- [Path](#path)
 - [More](#more)
 - [License](#license)
 
@@ -24,94 +20,83 @@ A few choices define the language:
 
 - **Small on purpose.** The spec has 25 keywords. There are no classes, no inheritance and no exceptions; you get structs, interfaces and errors as values. You can learn the whole language in a few weeks and read anyone's code afterwards.
 - **Compiled and statically typed.** `go build` produces a single binary with no runtime to install. Compilation takes seconds, even for big projects. A garbage collector manages memory.
-- **Concurrency in the language.** Goroutines and channels (lessons 14 to 18) make concurrent code look like ordinary code.
+- **Concurrency in the language.** Goroutines and channels (stages 9, 10 and 12) make concurrent code look like ordinary code.
 - **Tools included.** `go fmt` settles code style, `go test` runs tests and benchmarks, `go vet` finds bugs, and `go mod` manages dependencies. Every Go project uses the same ones.
 - **Stable.** The Go 1 compatibility promise means code written for Go 1.0 still compiles today.
 
 You find Go in cloud infrastructure (Docker, Kubernetes and Terraform are written in it), in web services and APIs, and in command-line tools.
 
-Read the lessons in order. Each one builds on the ones before it, and the READMEs point back when they do.
+## How to study
+
+Go through the stages in order. In each one:
+
+1. Read the stage notes and run the examples. Change something and see what happens.
+2. Answer "Predict first" before running the snippets.
+3. Solve the exercises in `exercises.go`, replacing each `TODO` with your solution.
+4. Run the stage tests. Open `solutions/` only after you've tried.
+
+After stages 4, 8, 11 and 14, build the project that brings them together.
 
 ## How to run
 
-You need the Go version listed in `go.mod`.
+You need the Go version listed in `go.mod`. To install it, see [stage 1](stages/01-setup/02-toolchain.md).
 
-```sh
-go run ./01-hello-world      # run one lesson
-go test ./...                # run every test
-go test -v ./20-testing      # run one lesson's tests
+```bash
+go run ./stages/04-structs-and-pointers/examples/01-structs   # run one example
+go test ./stages/04-structs-and-pointers                      # test your exercises
+go test ./stages/04-structs-and-pointers -run Ex1             # only the first one
 ```
+
+The tests of the exercises and projects fail until you solve them, so `go test ./...` starts out red.
 
 With [Task](https://taskfile.dev):
 
-```sh
-task run -- 01-hello-world
-task test
-task check                   # fmt + vet + test, before you commit
-task ci                      # what CI runs: gofmt check, vet, tests with -race
+```bash
+task example -- 04-structs-and-pointers/examples/01-structs
+task test -- 04-structs-and-pointers
+task solutions               # test the solutions, without touching your answers
+task check                   # fmt + lint + solutions, before you commit
 ```
 
-`task --list` shows every task. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) installs Go and Task, then runs `task ci` on each push to `main` and each pull request. To change what CI checks, edit the `ci` task in `Taskfile.yml`. The `-race` flag needs a C compiler, so on Windows `task ci` may fail locally while it passes in CI.
+`task --list` shows every task. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `task ci` on each push to `main` and each pull request. It tests the solutions, not the blank exercises.
 
-## Lessons
+## Folders
 
-### Language basics
+- `stages/`: the notes, examples and exercises of each stage.
+- `projects/`: the four projects, with requirements, tests and a starting point for you to complete.
+- `solutions/`: the answers to both. Those of the projects are in `solutions/projects/`.
 
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 01 | [hello-world](01-hello-world) | `package main`, `fmt` |
-| 02 | [variables-types](02-variables-types) | `var`, `:=`, zero values, constants, `iota`, strings and runes |
-| 03 | [control-flow](03-control-flow) | `if`, `switch`, `for`, labels |
-| 04 | [functions](04-functions) | multiple returns, variadic, function values, closures |
-| 05 | [arrays-slices](05-arrays-slices) | arrays, slices, `append`, `copy`, `slices` package |
-| 06 | [maps](06-maps) | create, lookup, delete, iteration order |
-| 07 | [structs](07-structs) | struct types, embedding, anonymous structs |
-| 08 | [methods](08-methods) | value and pointer receivers |
-| 09 | [pointers](09-pointers) | `&`, `*`, `new`, nil |
+## Path
 
-### Types and errors
+### Foundations
 
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 10 | [interfaces](10-interfaces) | implicit interfaces, type assertions, type switches |
-| 11 | [errors](11-errors) | wrapping, `errors.Is`, `errors.As`, custom errors |
-| 12 | [defer-panic-recover](12-defer-panic-recover) | `defer`, `panic`, `recover` |
-| 13 | [generics](13-generics) | type parameters, constraints, generic types |
+- [ ] 1. [Setup](stages/01-setup/README.md): first program, `fmt`, commands, reading errors
+- [ ] 2. [Basics](stages/02-basics/README.md): variables, types, control flow, functions, closures
+- [ ] 3. [Collections](stages/03-collections/README.md): arrays, slices, maps
+- [ ] 4. [Structs and pointers](stages/04-structs-and-pointers/README.md): embedding, methods, receivers, `nil`
+- [ ] **Project:** [guessing game](projects/01-guessing-game/README.md)
 
-### Concurrency
+### Building programs
 
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 14 | [goroutines](14-goroutines) | `go`, `sync.WaitGroup` |
-| 15 | [channels](15-channels) | buffered, unbuffered, close, pipelines |
-| 16 | [select](16-select) | multiplexing, timeouts, non-blocking ops |
-| 17 | [sync](17-sync) | `Mutex`, `RWMutex`, `Once`, atomics |
-| 18 | [context](18-context) | cancellation, timeouts, values |
+- [ ] 5. [Interfaces and generics](stages/05-interfaces-and-generics/README.md): implicit interfaces, type switches, type parameters
+- [ ] 6. [Errors](stages/06-errors/README.md): wrapping, `errors.Is`, `defer`, `panic`, `recover`
+- [ ] 7. [Packages and testing](stages/07-packages-and-testing/README.md): modules, `internal`, table-driven tests, fuzzing
+- [ ] 8. [Files and JSON](stages/08-files-and-json/README.md): `io.Reader`, `bufio`, struct tags, streaming
+- [ ] **Project:** [task manager](projects/02-task-manager/README.md)
 
-### Packages and testing
+### Concurrency and iterators
 
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 19 | [packages-modules](19-packages-modules) | exported names, `internal`, `go.mod` |
-| 20 | [testing](20-testing) | table-driven tests, benchmarks, examples, fuzzing |
-
-### Standard library
-
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 21 | [io-files](21-io-files) | `io.Reader`, `bufio`, files |
-| 22 | [json](22-json) | marshal, unmarshal, struct tags, streaming |
-| 23 | [http-server](23-http-server) | `ServeMux` routing, handlers, middleware |
-| 24 | [http-client](24-http-client) | requests, timeouts, decoding responses |
+- [ ] 9. [Goroutines and channels](stages/09-goroutines-and-channels/README.md): `sync.WaitGroup`, pipelines, `select`
+- [ ] 10. [Sync and context](stages/10-sync-and-context/README.md): `Mutex`, `Once`, atomics, cancellation, timeouts
+- [ ] 11. [Iterators](stages/11-iterators/README.md): `iter.Seq`, range over functions, `yield`
+- [ ] **Project:** [mini `grep`](projects/03-mini-grep/README.md)
 
 ### Beyond the basics
 
-| #  | Lesson | Topics |
-|----|--------|--------|
-| 25 | [iterators](25-iterators) | `iter.Seq`, range over functions, `yield` |
-| 26 | [concurrency-patterns](26-concurrency-patterns) | worker pool, fan-in, semaphore, `errgroup` |
-| 27 | [logging-slog](27-logging-slog) | structured logs, levels, handlers |
-| 28 | [time](28-time) | durations, layouts, time zones |
+- [ ] 12. [Concurrency patterns](stages/12-concurrency-patterns/README.md): worker pool, fan-in, semaphore, `errgroup`
+- [ ] 13. [HTTP](stages/13-http/README.md): routing, middleware, clients, timeouts
+- [ ] 14. [Logging and time](stages/14-logging-and-time/README.md): `slog`, durations, layouts, time zones
+- [ ] **Final project:** [HTTP server](projects/04-http-server/README.md)
 
 ## More
 

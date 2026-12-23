@@ -1,18 +1,40 @@
 version: '3'
 
 tasks:
-  run:
-    desc: "Run one lesson: task run -- 10-interfaces"
+  example:
+    desc: "Run one example: task example -- 04-structs-and-pointers/examples/01-structs"
     cmds:
-      - go run ./{{.CLI_ARGS}}
+      - go run ./stages/{{.CLI_ARGS}}
+
+  test:
+    desc: "Test your exercises: task test -- 04-structs-and-pointers"
+    cmds:
+      - go test ./stages/{{.CLI_ARGS}}
+
+  solutions:
+    desc: Run every test against the solutions, in a temporary copy of the repository
+    cmds:
+      - |
+        set -e
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        cp -R go.mod go.sum stages projects "$tmp"
+        for dir in solutions/[0-9]*; do
+          cp "$dir"/*.go "$tmp/stages/${dir#solutions/}/"
+        done
+        for dir in solutions/projects/*; do
+          cp "$dir"/*.go "$tmp/projects/${dir#solutions/projects/}/"
+        done
+        cd "$tmp"
+        go test {{.TEST_FLAGS}} ./...
 
   fmt:
-    desc: Format every Go file
+    desc: Format every file
     cmds:
       - go fmt ./...
 
   fmt:check:
-    desc: Fail if any Go file needs gofmt
+    desc: Fail if any file needs formatting
     cmds:
       - |
         files=$(gofmt -l .)
@@ -22,33 +44,25 @@ tasks:
           exit 1
         fi
 
-  vet:
+  lint:
     desc: Report suspicious code
     cmds:
       - go vet ./...
 
-  test:
-    desc: Run every test
+  check:
+    desc: Format, lint and test the solutions before you commit
     cmds:
-      - go test ./...
+      - task: fmt
+      - task: lint
+      - task: solutions
 
-  test:race:
-    desc: Run every test with the race detector (needs cgo and a C compiler)
+  ci:
+    desc: What CI runs. Changes nothing, fails on any problem. Needs a C compiler for -race.
     env:
       CGO_ENABLED: '1'
     cmds:
-      - go test -race ./...
-
-  check:
-    desc: Format, vet and test before you commit
-    cmds:
-      - task: fmt
-      - task: vet
-      - task: test
-
-  ci:
-    desc: What CI runs. Changes nothing, fails on any problem.
-    cmds:
       - task: fmt:check
-      - task: vet
-      - task: test:race
+      - task: lint
+      - task: solutions
+        vars:
+          TEST_FLAGS: -race
